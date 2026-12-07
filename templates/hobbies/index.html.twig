@@ -1,20 +1,44 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HobbiesController!{% endblock %}
+{% block title %}Hobbies - BOYER Erwan{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <h1>My hobbies</h1>
+    <p class="lead">Outside of my studies, here is what I enjoy doing.</p>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/erwan/SAE1.04/src/Controller/HobbiesController.php</code></li>
-        <li>Your template at <code>C:/Users/erwan/SAE1.04/templates/hobbies/index.html.twig</code></li>
-    </ul>
-</div>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ asset('images/basketball.jpg') }}" class="card-img-top hobby-img" alt="Basketball">
+                <div class="card-body">
+                    <h2 class="card-title h5">Basketball</h2>
+                    <p class="card-text">I play basketball with friends. It's my favourite way to relax and have fun as a team.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ asset('images/cooking.jpg') }}" class="card-img-top hobby-img" alt="Cooking">
+                <div class="card-body">
+                    <h2 class="card-title h5">Cooking</h2>
+                    <p class="card-text">Cooking is something I really enjoy, especially trying new recipes and making nice plates.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ asset('images/gym.jpg') }}" class="card-img-top hobby-img" alt="Weight training">
+                <div class="card-body">
+                    <h2 class="card-title h5">Weight training</h2>
+                    <p class="card-text">I go to the gym a few times a week. It keeps me in shape and helps me clear my mind.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="{{ path('app_home') }}" class="btn btn-outline-primary mt-4">← Back to home</a>
 {% endblock %}
