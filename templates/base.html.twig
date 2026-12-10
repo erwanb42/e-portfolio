@@ -26,7 +26,7 @@
                         <a class="nav-link {{ app.current_route == 'app_hobbies' ? 'active' }}" href="{{ path('app_hobbies') }}">Hobbies</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">CV</a>
+                        <a class="nav-link {{ app.current_route == 'app_cv' ? 'active' }}" href="{{ path('app_cv') }}">CV</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Portfolio</a>
@@ -41,7 +41,7 @@
 
         <footer class="bg-light text-center py-3 mt-auto">
             <p class="mb-1">© {{ "now"|date("Y") }} BOYER Erwan - Tous droits réservés / All rights reserved.</p>
-            <p class="mb-0 small text-muted">Toute reproduction, même partielle, est interdite sans autorisation. Images libres de droits (Pixabay).</p>
+            <p class="mb-0 small text-muted">Toute reproduction, même partielle, est interdite sans autorisation. Images libres de droits (Pixabay) et photos personnelles.</p>
         </footer>
     </body>
 </html>

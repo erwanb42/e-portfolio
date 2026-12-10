@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CV - BOYER Erwan{% endblock %}
+
+{% block body %}
+
+    {# ===== EN-TÊTE ===== #}
+    <header class="bg-primary text-white rounded-3 p-4 mb-4 shadow-sm">
+        <h1 class="mb-1">BOYER Erwan</h1>
+        <p class="h4 mb-3">{{ poste }}</p>
+        <p class="mb-0">
+            Étudiant en 1re année de BUT Réseaux et Télécommunications à l'IUT de Roanne,
+            intéressé par l'administration des systèmes, la cybersécurité et le DevOps.
+            Je recherche une alternance de 2 ans à partir de septembre 2027, à Roanne ou dans ses environs.
+        </p>
+    </header>
+
+    <div class="row g-4">
+
+        {# ===== COLONNE PRINCIPALE ===== #}
+        <div class="col-lg-8">
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Formations</h2>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>BUT Réseaux et Télécommunications</strong>
+                        <span class="text-muted">2026 – en cours</span>
+                    </div>
+                    <div class="text-muted">IUT de Roanne</div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>Baccalauréat STI2D, spécialité SIN</strong>
+                        <span class="text-muted">2026</span>
+                    </div>
+                    <div class="text-muted">Lycée Carnot, Roanne · Mention Assez Bien</div>
+                </div>
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Expériences académiques</h2>
+                <div class="mb-3">
+                    <strong>SAE1.01 : Hygiène informatique et cybersécurité</strong>
+                    <p class="mb-0 text-muted">Formation Cisco « Introduction à la cybersécurité » (badge obtenu)</p>
+                </div>
+                <div class="mb-3">
+                    <strong>SAE1.03 : Découverte d'un dispositif de transmission</strong>
+                    <p class="mb-0 text-muted">Audit Wi-Fi, devis d'une salle réseau, recette d'un câblage cuivre et rapport technique</p>
+                </div>
+                <div class="mb-3">
+                    <strong>SAE1.04 : Site web de présentation</strong>
+                    <p class="mb-0 text-muted">Ce site, réalisé avec Symfony (PHP, Twig, Bootstrap) et versionné avec Git et GitHub</p>
+                </div>
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Expériences Professionnelles</h2>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>Stage d'observation : Police municipale</strong>
+                        <span class="text-muted">2023</span>
+                    </div>
+                    <p class="mb-0 text-muted">Découverte de la vidéoprotection et participation à des réunions avec des entreprises</p>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>Stage d'observation : Restaurant Ma Chaumière, Le Coteau</strong>
+                        <span class="text-muted">2023</span>
+                    </div>
+                    <p class="mb-0 text-muted">Mise en place et préparation de plats en autonomie</p>
+                </div>
+            </section>
+
+        </div>
+
+        {# ===== COLONNE LATÉRALE ===== #}
+        <div class="col-lg-4">
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Compétences</h2>
+                {% for categorie, description in competences %}
+                    <p class="mb-1"><strong>{{ categorie }}</strong></p>
+                    <p class="text-muted">{{ description }}</p>
+                {% endfor %}
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Certifications</h2>
+                <ul class="list-unstyled">
+                    <li>Cisco : Introduction à la cybersécurité</li>
+                    <li>PSC1 · PIX · ASSR</li>
+                    <li>Cadets de la Sécurité civile</li>
+                </ul>
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Langues</h2>
+                <ul class="list-unstyled">
+                    <li><strong>Anglais :</strong> niveau scolaire, bonne compréhension</li>
+                    <li><strong>Espagnol :</strong> notions</li>
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+{% endblock %}
