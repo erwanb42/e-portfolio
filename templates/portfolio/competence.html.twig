@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }} - BOYER Erwan{% endblock %}
+
+{% block body %}
+
+    <h1 class="mb-2">{{ titre }}</h1>
+
+    {% set total = 0 %}
+    {% for preuve in preuves %}
+        {% set total = total + preuve.note %}
+    {% endfor %}
+    <p class="lead">
+        Auto-évaluation de la compétence :
+        <span class="badge bg-primary fs-6">{{ (total / preuves|length)|round(1) }} / 4</span>
+    </p>
+
+    {% for preuve in preuves %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <strong>{{ preuve.ac }}</strong> · {{ preuve.ressource }}
+            </div>
+            <div class="row g-0">
+                <div class="col-md-5 p-3">
+                    <img src="{{ asset(preuve.image) }}" class="img-fluid rounded border" alt="{{ preuve.ac }}">
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <h2 class="h6 text-primary">Contexte</h2>
+                        <p>{{ preuve.contexte }}</p>
+
+                        <h2 class="h6 text-primary">Ce que montre la preuve</h2>
+                        <p>{{ preuve.preuve }}</p>
+
+                        <h2 class="h6 text-primary">Auto-évaluation</h2>
+                        <p><span class="badge bg-primary fs-6">{{ preuve.note }} / 4</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body border-top bg-light">
+                <h2 class="h5">Analyse réflexive</h2>
+                <p><strong>Évaluation :</strong> {{ preuve.evaluation }}</p>
+                <p><strong>Analyse :</strong> {{ preuve.analyse }}</p>
+                <p><strong>Ce que je retiens :</strong> {{ preuve.conclusion }}</p>
+                <p class="mb-0"><strong>Plan d'action :</strong> {{ preuve.plan }}</p>
+            </div>
+        </div>
+    {% endfor %}
+
+    <a href="{{ path('app_portfolio') }}" class="btn btn-outline-primary">← Retour au portfolio</a>
+
+{% endblock %}

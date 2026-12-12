@@ -29,7 +29,7 @@
                         <a class="nav-link {{ app.current_route == 'app_cv' ? 'active' }}" href="{{ path('app_cv') }}">CV</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Portfolio</a>
+                        <a class="nav-link {{ app.current_route starts with 'app_portfolio' ? 'active' }}" href="{{ path('app_portfolio') }}">Portfolio</a>
                     </li>
                 </ul>
             </div>
