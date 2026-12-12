@@ -4,7 +4,6 @@
 
 {% block body %}
 
-    {# ===== EN-TÊTE ===== #}
     <header class="bg-primary text-white rounded-3 p-4 mb-4 shadow-sm">
         <h1 class="mb-1">BOYER Erwan</h1>
         <p class="h4 mb-3">{{ poste }}</p>
@@ -13,11 +12,13 @@
             intéressé par l'administration des systèmes, la cybersécurité et le DevOps.
             Je recherche une alternance de 2 ans à partir de septembre 2027, à Roanne ou dans ses environs.
         </p>
+        <a href="{{ asset('files/CV_Erwan_BOYER.pdf') }}" class="btn btn-light mt-3" download>
+            Télécharger mon CV (PDF)
+        </a>
     </header>
 
     <div class="row g-4">
 
-        {# ===== COLONNE PRINCIPALE ===== #}
         <div class="col-lg-8">
 
             <section class="mb-4">
@@ -74,7 +75,6 @@
 
         </div>
 
-        {# ===== COLONNE LATÉRALE ===== #}
         <div class="col-lg-4">
 
             <section class="mb-4">
@@ -100,6 +100,16 @@
                     <li><strong>Anglais :</strong> niveau scolaire, bonne compréhension</li>
                     <li><strong>Espagnol :</strong> notions</li>
                 </ul>
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h4 text-primary border-bottom pb-2">Centres d'intérêt</h2>
+                <ul class="list-unstyled">
+                    <li>Basketball en club (niveau régional)</li>
+                    <li>Musculation</li>
+                    <li>Cuisine</li>
+                </ul>
+                <a href="{{ path('app_hobbies') }}">Voir mes loisirs en photos</a>
             </section>
 
         </div>

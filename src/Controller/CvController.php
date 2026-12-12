@@ -18,6 +18,7 @@ final class CvController extends AbstractController
             'Développement web' => 'HTML, CSS, PHP, Symfony, Bootstrap',
             'Outils' => 'Git, GitHub, VS Code',
             'Savoir-être' => "Persévérance, rigueur, esprit d'équipe, autonomie",
+            'Télécoms' => 'Câblage cuivre, recette de liaisons, audit Wi-Fi',
         ];
 
         return $this->render('cv/index.html.twig', [
