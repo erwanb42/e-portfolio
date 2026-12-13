@@ -22,7 +22,10 @@
             </div>
             <div class="row g-0">
                 <div class="col-md-5 p-3">
-                    <img src="{{ asset(preuve.image) }}" class="img-fluid rounded border" alt="{{ preuve.ac }}">
+                    <a href="{{ asset(preuve.image) }}" target="_blank">
+                        <img src="{{ asset(preuve.image) }}" class="img-fluid rounded border" alt="{{ preuve.ac }}">
+                    </a>
+                    <p class="small text-muted mt-1">Cliquer sur l'image pour l'agrandir</p>
                 </div>
                 <div class="col-md-7">
                     <div class="card-body">

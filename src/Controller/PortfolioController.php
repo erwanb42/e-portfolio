@@ -21,7 +21,7 @@ class PortfolioController extends AbstractController
             'titre' => "Administrer les réseaux et l'Internet",
             'preuves' => [
                 [
-                    'ac' => "AC11.04 - Principes fondamentaux des systèmes d'exploitation",
+                    'ac' => "AC11.02 - Comprendre l'architecture des systèmes numériques, le codage de l'information, les communications et l'Internet",
                     'ressource' => 'R1.01b - R1.02 - R1.03 · TP du 21/10/2026',
                     'image' => 'images/portfolio/administrer.png',
                     'contexte' => "Lors d'un TP en binôme, nous devions étudier le câblage réseau de la salle (armoire, prises), puis relier nos PC à l'aide d'un switch et tester la connexion par un ping vers le serveur.",
@@ -36,7 +36,7 @@ class PortfolioController extends AbstractController
         ]);
     }
 
-    #[Route('/portfolio/connecter', name: 'app_portfolio_connecter')]
+        #[Route('/portfolio/connecter', name: 'app_portfolio_connecter')]
     public function connecter(): Response
     {
         return $this->render('portfolio/competence.html.twig', [
@@ -44,45 +44,33 @@ class PortfolioController extends AbstractController
             'preuves' => [
                 [
                     'ac' => 'AC12.03 - Déployer des supports de transmission',
-                    'ressource' => 'R1.05',
+                    'ressource' => 'R1.05 · TP2 câblage fibre · fin septembre 2026',
                     'image' => 'images/portfolio/connecter.jpg',
-                    'contexte' => "En R1.05, TP1 : câblage cuivre d'un réseau local Ethernet. TP2 : soudure d'une fibre optique, puis test.",
-                    'preuve' => "[À COMPLÉTER : ce que montre ta photo ou ta capture]",
-                    'note' => 2,
-                    'evaluation' => "[À COMPLÉTER : ce qui a marché, ce qui a été difficile]",
-                    'analyse' => "Paires torsadées, fibre optique, soudure, test. On me demande de travailler ça car le câblage est la base physique de tout réseau.",
-                    'conclusion' => "[À COMPLÉTER : ce que tu retiens, ce que tu aurais dû faire]",
-                    'plan' => "[À COMPLÉTER : quoi, comment, avant quelle date]",
+                    'contexte' => "En TP en binôme, nous devions terminer le câblage en fibre optique de notre armoire : souder deux fibres, les ranger dans une cassette, puis tester le câblage.",
+                    'preuve' => "La photo montre mon armoire après le TP : les fibres soudées sont enroulées et rangées dans la cassette, puis reliées aux connecteurs verts. Après le test au laser rouge, la perte mesurée était quasi nulle (0 dB).",
+                    'note' => 4,
+                    'evaluation' => "Attendu atteint : mes soudures sont réussies, avec une perte quasi nulle (0 dB), conforme à la norme. Je n'ai pas eu de difficulté particulière.",
+                    'analyse' => "Fibre optique, soudure, mesure de perte en dB. On me demande ça car un technicien doit savoir poser et tester un câble réseau.",
+                    'conclusion' => "J'ai appris à souder une fibre optique et à vérifier un câblage avec des mesures.",
+                    'plan' => "Avant fin janvier 2027 : relire mon TP2 pour revoir les étapes de la soudure et de la mesure, afin de ne pas les oublier. Une séance de 30 minutes.",
                 ],
             ],
         ]);
     }
-    #[Route('/portfolio/programmer', name: 'app_portfolio_programmer')]
+        #[Route('/portfolio/programmer', name: 'app_portfolio_programmer')]
     public function programmer(): Response
     {
         return $this->render('portfolio/competence.html.twig', [
             'titre' => 'Créer des outils et applications informatiques pour les R&T',
             'preuves' => [
                 [
-                    'ac' => "AC13.04 - Connaître l'architecture et les technologies d'un site Web",
-                    'ressource' => 'R1.09 - SAE 1.04',
-                    'image' => 'images/portfolio/programmer.png',
-                    'contexte' => "Pour la SAE 1.04, j'ai créé ce site de présentation avec Symfony et le thème Bootswatch.",
-                    'preuve' => "La capture montre le contrôleur CvController avec deux routes : /cv affiche mon CV, et /cv/telecharger affiche un formulaire puis envoie le PDF.",
-                    'note' => 3,
-                    'evaluation' => "Attendu atteint : j'explique le trajet d'une requête, et mon site a plusieurs routes et un formulaire. Moins bien : le site n'est pas encore en ligne.",
-                    'analyse' => "Client/serveur, MVC, routes, Twig, HTML, CSS, Bootstrap. On me demande de travailler ça car un site web est souvent la vitrine ou l'outil interne d'une entreprise.",
-                    'conclusion' => "Un framework sépare la logique et l'affichage. J'aurais dû faire plus de commits au début du projet.",
-                    'plan' => "Avant l'oral du 16 décembre 2026 : terminer le portfolio et répéter deux fois une modification en direct.",
-                ],
-                [
                     'ac' => 'AC13.02 - Lire, exécuter, corriger et modifier un programme',
-                    'ressource' => 'R1.07',
-                    'image' => 'images/portfolio/programmer2.png',
+                    'ressource' => 'R1.07 - R1.08 - SAE 1.05',
+                    'image' => 'images/portfolio/programmer.png',
                     'contexte' => "En R1.07, j'ai fait des TP de programmation en Python et en C. Dans le TD iCal, j'ai complété et corrigé un programme Python existant qui lit un emploi du temps.",
-                    'preuve' => "La capture montre mon code Python du TD iCal, que j'ai corrigé et complété.",
-                    'note' => 2,
-                    'evaluation' => "Attendu atteint : j'arrive bien à comprendre et à pratiquer le Python. Moins bien : j'ai du mal avec les tableaux, que ce soit en C ou en Python.",
+                    'preuve' => "Avant, le texte des cours était coupé en deux. J'ai ajouté 2 lignes de code qui recollent les morceaux. Après, le texte est entier et le programme trouve les 35 cours.",
+                    'note' => 3,
+                    'evaluation' => "Attendu atteint : j'arrive bien à comprendre et à pratiquer le Python, et j'ai réussi à corriger ce programme. Moins bien : les tableaux me posent encore problème, en C comme en Python. Ici, j'ai utilisé lignes[-1] (la dernière case de la liste), mais j'ai eu besoin des indications du sujet.",
                     'analyse' => "Variables, boucles, conditions, tableaux et listes, messages d'erreur. On me demande de travailler ça car en entreprise on modifie souvent des scripts écrits par d'autres.",
                     'conclusion' => "Les tableaux sont partout dans les programmes. J'aurais dû refaire les exercices sur les tableaux jusqu'à bien les comprendre.",
                     'plan' => "Avant le 4 janvier 2027 : refaire seul 3 exercices sur les tableaux, d'abord en Python puis en C, 30 minutes deux fois par semaine.",
